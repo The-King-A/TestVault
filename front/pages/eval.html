@@ -1,0 +1,26 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>AI 评测 · 测试实践工作台</title><link rel="stylesheet" href="/eval.css"><link rel="stylesheet" href="/notice.css"><script src="/notice.js" defer></script><script src="/eval.js" defer></script></head><body class="eval-page"><a class="skip" href="#eval-app">跳到评测表单</a><header class="site"><p class="eyebrow">TEST PRACTICE · AI 评测</p><h1>让模型互审，由人拍板</h1><nav aria-label="主导航">
+  <a href="/home.html">学习首页</a>
+  <a href="/study.html">知识学习</a>
+  <a href="/practice.html">练习与对照</a>
+  <a href="/learning.html">项目教学</a>
+  <a href="/assets.html">资产管理</a>
+  <a href="/progress.html">学习记录</a>
+  </nav></header><div id="message" role="status" aria-live="polite"></div><div id="error" role="alert"></div><main id="eval-app" tabindex="-1">
+  <section class="card" id="eval-intro"><h2>这一步会做什么</h2><p class="muted" id="eval-notice">正在读取模型配置……</p><p class="muted">生成模型只负责写用例；评审模型逐条打分并指出缺陷；分数是评审模型的判断，不是准确率或通过率；打分不会执行用例，执行器只验证你填写的请求。建议只有你确认后才会写进用例库。</p></section>
+  <section class="card"><h2>1 · 选择范围</h2><p class="muted">场景是最小单位；模块会带上该模块的规范文档与条款；项目会汇总全部在用资产。</p>
+    <div class="row"><label for="eval-scope-kind">范围类型</label><select id="eval-scope-kind"><option value="scenario">场景</option><option value="module">模块</option><option value="project">项目</option></select></div>
+    <div id="eval-scope" class="scope"></div>
+  </section>
+  <section class="card"><h2>2 · 选择模型</h2><p class="muted">生成模型与评审模型不能是同一槽位，否则等于自己给自己打分。</p>
+    <div class="grid"><label>生成模型<select id="eval-generator"></select></label><label>评审模型（可多选，1–3 个）<select id="eval-judges" multiple size="4"></select></label><label>生成条数<input id="eval-count" type="number" min="6" max="20" value="8" inputmode="numeric"></label></div>
+    <div class="actions"><button id="eval-start" class="primary" type="button" disabled>开始生成与评审</button><span class="muted" id="eval-hint">先加载模型槽位。</span></div><div class="actions"><button id="eval-ping" type="button">测试连通性</button><span class="muted" id="eval-ping-hint">只验证所选槽位能否返回正文，不代表生成或评审质量。</span></div><div id="eval-ping-result" class="status"></div>
+  </section>
+  <section class="card" id="eval-pair-card"><h2>或者：双向互审</h2><p class="muted">两个模型各写一份用例，各自由对方打分，再放在一起看差异。两个方向会各跑一次，耗时约为单次的两倍。</p>
+    <div class="grid"><label>模型 A<select id="eval-pair-a"></select></label><label>模型 B<select id="eval-pair-b"></select></label></div>
+    <div class="actions"><button id="eval-pair" type="button">双向互审 A↔B</button><span class="muted" id="eval-pair-hint">需要两个不同的槽位。</span></div>
+    <div id="eval-compare"></div>
+  </section>
+  </section>
+  <section class="card" id="eval-run-card" hidden><h2>3 · 运行结果</h2><div id="eval-run-status" class="status"></div><div id="eval-run"></div></section>
+  <section class="card"><h2>运行历史</h2><ul id="eval-history" class="history"><li class="muted">还没有评测记录。</li></ul></section>
+</main><footer class="site"><p>模型只在本机配置里读取密钥；页面、导出与备份都不包含密钥。评分不能替代执行结果与人工判断。</p></footer></body></html>

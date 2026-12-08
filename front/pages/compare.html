@@ -1,0 +1,27 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>练习与对照 · 学习工作台</title><link rel="stylesheet" href="/study.css"><link rel="stylesheet" href="/compare.css"><link rel="stylesheet" href="/notice.css"><script src="/notice.js" defer></script><script src="/compare.js" defer></script></head><body><a class="skip" href="#compare-app">跳到主要内容</a><header><p>TEST PRACTICE · 对照练习</p><h1>先写你的用例，再看 AI 漏了什么</h1><nav aria-label="主导航">
+  <a href="/home.html">学习首页</a>
+  <a href="/study.html">知识学习</a>
+  <a href="/practice.html" aria-current="page">练习与对照</a>
+  <a href="/learning.html">项目教学</a>
+  <a href="/assets.html">资产管理</a>
+  <a href="/progress.html">学习记录</a>
+  </nav><p class="muted">同一场景，你先写一组用例；再让模型写一组。对照按检查项算：谁覆盖了、谁漏了、双方都缺什么。分数只是检查表的汇总，不是谁更对。</p></header><div id="message" role="status" aria-live="polite"></div><div id="error" role="alert"></div><main id="compare-app" tabindex="-1">
+<section class="card" id="compare-setup"><h2>第一步：选场景</h2>
+  <p><label for="compare-scenario">场景</label> <select id="compare-scenario"></select></p>
+  <p class="muted" id="compare-scope-hint">正在读取场景……</p>
+  <section class="brief" id="compare-brief" hidden></section>
+  <p><button type="button" id="compare-add-mine" class="primary">加一条我的用例</button> <button type="button" id="compare-save-mine">保存我的用例到资产库</button></p>
+</section>
+<section class="card" id="compare-mine"><h2>第二步：写你的用例</h2><p class="muted">按你真实会怎么测来写：前置数据、可观测的预期、漏了会怎样。空着也能提交对照，但分数会低，说明你没覆盖到。</p><ol id="compare-list"></ol></section>
+<section class="card" id="compare-run"><h2>第三步：让 AI 写一批，再对照</h2>
+  <p class="muted" id="compare-model-hint">正在读取模型槽位……</p>
+  <p><button type="button" id="compare-go" class="primary" disabled>生成并对照</button> <span id="compare-status" role="status" aria-live="polite"></span></p>
+</section>
+<section class="card" id="compare-result" hidden>
+  <h2>对照结果</h2><p id="compare-summary"></p><p class="muted" id="compare-notice"></p>
+  <table class="compare-table" id="compare-table"></table>
+  <h3>AI 想到、你没想到的</h3><ul id="compare-only-ai"></ul>
+  <h3>你想到、AI 没想到的</h3><ul id="compare-only-mine"></ul>
+  <h3>双方都缺的</h3><ul id="compare-both"></ul>
+</section>
+</main></body></html>

@@ -1,0 +1,16 @@
+# --- secrets & local data ---
+data/
+.env
+.env.*
+
+# --- local tooling ---
+.venv/
+.tools/
+.pytest_cache/
+__pycache__/
+*.pyc
+artifacts/
+
+# --- internal work notes (scratch, prompts, probe scripts) ---
+.superpowers/
+CON

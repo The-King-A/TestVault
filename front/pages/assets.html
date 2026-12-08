@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#163e34"><title>本地资产管理 · 测试实践工作台</title><link rel="stylesheet" href="/assets.css"><link rel="stylesheet" href="/notice.css"><script src="/notice.js" defer></script><script src="/assets.js" defer></script></head>
+<body class="assets-page">
+<a class="skip" href="#asset-editor">跳至资产编辑</a>
+<header class="header"><nav aria-label="主导航">
+  <a href="/home.html">学习首页</a>
+  <a href="/study.html">知识学习</a>
+  <a href="/practice.html">练习与对照</a>
+  <a href="/learning.html">项目教学</a>
+  <a href="/assets.html" aria-current="page">资产管理</a>
+  <a href="/progress.html">学习记录</a>
+  </nav><button id="asset-refresh" type="button">刷新列表与运行</button></header>
+<main>
+<h1>让测试依据可维护、可追溯</h1><p class="muted">知识、规范、场景与用例保存在本地。归档不会删除资产或历史关联。内置 seed 样例不是专家金标准。</p>
+<div id="asset-message" role="status" aria-live="polite" hidden></div><div id="asset-error" role="alert" hidden></div>
+<div id="asset-loading" role="status">正在加载本地资产…</div>
+<div id="asset-ready" hidden>
+<div class="toolbar"><label for="asset-kind">资产类型<select id="asset-kind"><option value="knowledge">知识</option><option value="documents">规范文档</option><option value="clauses">规范条款</option><option value="scenarios">测试场景</option><option value="cases">测试用例</option></select></label><label class="check"><input id="include-archived" type="checkbox">显示归档资产</label><button id="asset-new" type="button" class="primary">新建资产</button></div>
+<div class="asset-layout"><section class="list-pane" aria-labelledby="list-title"><h2 id="list-title">资产列表</h2><div id="asset-list"></div></section>
+<section class="editor-pane" aria-labelledby="editor-title"><h2 id="editor-title">新建知识</h2><p id="asset-meta" class="muted"></p><form id="asset-editor" tabindex="-1"><fieldset id="asset-fields"></fieldset><div class="actions"><button id="asset-save" class="primary" type="submit">保存资产</button><button id="asset-reload" type="button">重新载入详情</button><button id="asset-archive" type="button" hidden>归档资产</button></div></form><p class="muted">版本冲突时草稿会保留。请先复制需要保留的草稿，再重新载入最新详情、合并修改并保存。切换资产或新建会替换当前表单。</p><section id="case-scenario-brief" class="brief" hidden></section><section id="asset-teaching" aria-live="polite" hidden></section><div id="asset-relations"></div><button id="asset-history-load" type="button" hidden>查看修订历史</button><div id="asset-history"></div></section></div>
+<section class="evidence" aria-labelledby="runs-title"><h2 id="runs-title">运行与不可变证据</h2><p class="muted">运行快照保留当时依据，不能在资产表单中修改。候选只在明确点击收录后成为用例。</p><div class="asset-layout"><div id="run-list"></div><div id="run-detail"><p>选择运行查看快照、来源模式和复核记录。</p></div></div></section>
+<section class="backup" aria-labelledby="backup-title"><h2 id="backup-title">离线备份与恢复</h2><p>在应用目录打开终端，先停止应用及所有写入程序。目标必须是不存在的新路径；数据库与同名 .manifest.json 必须一起保管。</p><pre>python -m back.tools.backup backup --source D:/ai_test/data/workbench.db --destination D:/ai_test/data/backups/workbench-20261202.db
+python -m back.tools.backup restore --source D:/ai_test/data/backups/workbench-20261202.db --destination D:/ai_test/data/restored-workbench.db</pre><p>相对路径按命令启动目录解析。恢复默认写入新文件；替换主库前必须停止服务，并另行备份当前主库后进行离线维护。不要直接覆盖运行中的数据库。</p><p class="muted">同磁盘备份不能防磁盘损坏，可将完成的数据库和 manifest 复制至其他磁盘。JSON 导出用于检查，不是恢复入口。当前无附件备份或浏览器恢复功能。</p></section>
+</div></main></body></html>

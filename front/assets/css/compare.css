@@ -1,0 +1,19 @@
+.compare-table { width: 100%; border-collapse: collapse; margin: 12px 0 18px; font-variant-numeric: tabular-nums; }
+.compare-table th, .compare-table td { padding: 8px 10px; border-bottom: 1px solid #dce3dd; text-align: left; }
+.compare-table th { font-weight: 600; color: #3c4a44; }
+.compare-table td.ai { color: #173f35; font-weight: 600; }
+.compare-table td.ahead { color: #8d2b24; }
+#compare-list { padding-left: 0; list-style: none; }
+.mine-case { border: 1px solid #dce3dd; border-radius: 10px; padding: 12px; margin-bottom: 12px; }
+.mine-case fieldset { border: 0; margin: 0; padding: 0; display: grid; gap: 8px; }
+.mine-case label { font-size: 13px; color: #53645a; }
+.mine-case input, .mine-case textarea { width: 100%; font: inherit; padding: 8px 10px; border: 1px solid #c9d4cc; border-radius: 8px; }
+.mine-case textarea { min-height: 74px; }
+#compare-result ul { padding-left: 20px; }
+#compare-result li { margin: 6px 0; }
+@media (max-width: 800px) { .compare-table { display: block; overflow-x: auto; } }
+
+.compare-page .brief { margin: 14px 0 18px; padding: 16px 18px; border: 1px solid #dce3dd; border-left: 4px solid #173f35; border-radius: 10px; background: #fbfdfb; }
+.compare-page .brief h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.compare-page .brief h3 { margin: 12px 0 6px; font-size: .92rem; color: #53645a; }
+.compare-page .brief p { margin: 0; }

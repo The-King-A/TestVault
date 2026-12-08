@@ -1,0 +1,6 @@
+# Project development environment; install via uv pip install -r requirements-dev.txt
+fastapi==0.165.0
+uvicorn==0.55.0
+pytest==9.2.0
+httpx==0.29.0
+PyMySQL[rsa]==1.1.2
